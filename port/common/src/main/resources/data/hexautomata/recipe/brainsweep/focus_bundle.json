@@ -1,0 +1,15 @@
+{
+  "type": "hexcasting:brainsweep",
+  "blockIn": {
+    "type": "hexcasting:block",
+    "block": "minecraft:beacon"
+  },
+  "cost": 100000,
+  "entityIn": {
+    "type": "hexcasting:entity_type",
+    "entityType": "minecraft:slime"
+  },
+  "result": {
+    "id": "hexautomata:focus_bundle"
+  }
+}

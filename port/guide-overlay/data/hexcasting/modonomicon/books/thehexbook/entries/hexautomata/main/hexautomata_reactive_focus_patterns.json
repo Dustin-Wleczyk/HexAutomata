@@ -1,0 +1,70 @@
+{
+  "category": "hexcasting:hexautomata/main",
+  "condition": {
+    "advancement": "hexautomata:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "hexcasting:scroll"
+  },
+  "id": "hexcasting:hexautomata/main/hexautomata_reactive_focus_patterns",
+  "name": "hexautomata.book.reactive_focus.patterns.title",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexautomata:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.hexautomata.reactive_focus_patterns.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexautomata:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexautomata:quantum_swap",
+      "input": "",
+      "op_id": "hexautomata:quantum_swap",
+      "output": "",
+      "text": "guide.hexautomata.reactive_focus_patterns.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexautomata:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexautomata:event/read",
+      "input": "",
+      "op_id": "hexautomata:event/read",
+      "output": "guide.hexautomata.reactive_focus_patterns.2.output",
+      "text": "guide.hexautomata.reactive_focus_patterns.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexautomata:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexautomata:event/write",
+      "input": "guide.hexautomata.reactive_focus_patterns.3.input",
+      "op_id": "hexautomata:event/write",
+      "output": "",
+      "text": "guide.hexautomata.reactive_focus_patterns.3.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 0,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

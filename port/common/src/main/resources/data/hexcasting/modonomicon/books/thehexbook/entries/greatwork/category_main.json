@@ -1,0 +1,16 @@
+{
+  "category": "hexcasting:greatwork",
+  "category_to_open": "hexcasting:hexautomata/main",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "texture": "hexautomata:textures/item/logo_small.png"
+  },
+  "id": "hexcasting:greatwork/category_main",
+  "name": "itemGroup.hexautomata.main",
+  "sort_number": 0,
+  "type": "modonomicon:category_link",
+  "x": 0,
+  "y": 0
+}

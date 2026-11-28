@@ -1,0 +1,12 @@
+{
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "guide.hexautomata.hexautomata.main.0.category_description",
+  "display_mode": "index",
+  "icon": {
+    "texture": "hexautomata:textures/item/logo_small.png"
+  },
+  "name": "itemGroup.hexautomata.main",
+  "sort_number": 0
+}

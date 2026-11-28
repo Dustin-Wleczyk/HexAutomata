@@ -1,0 +1,26 @@
+{
+  "parent": "hexcasting:enlightenment",
+  "criteria": {
+    "root": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.hexautomata:root.desc"
+    },
+    "icon": {
+      "id": "hexautomata:reactive_focus/hurt"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "itemGroup.hexautomata.main"
+    }
+  },
+  "requirements": [
+    [
+      "root"
+    ]
+  ]
+}

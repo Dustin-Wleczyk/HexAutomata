@@ -1,0 +1,130 @@
+{
+  "category": "hexcasting:hexautomata/main",
+  "condition": {
+    "advancement": "hexcasting:enlightenment",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "hexautomata:reactive_focus/hurt"
+  },
+  "id": "hexcasting:hexautomata/main/hexautomata_reactive_focus",
+  "name": "item.hexautomata.reactive_focus",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.hexautomata.reactive_focus.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "text": "guide.hexautomata.reactive_focus.1.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_2",
+      "recipe": "hexautomata:brainsweep/reactive_focus/hurt",
+      "text": "guide.hexautomata.reactive_focus.2.text",
+      "type": "hexcasting:brainsweep"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_3",
+      "recipe": "hexautomata:brainsweep/reactive_focus/targeted",
+      "text": "guide.hexautomata.reactive_focus.3.text",
+      "type": "hexcasting:brainsweep"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_4",
+      "recipe": "hexautomata:brainsweep/reactive_focus/shoot",
+      "text": "guide.hexautomata.reactive_focus.4.text",
+      "type": "hexcasting:brainsweep"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_5",
+      "recipe": "hexautomata:brainsweep/reactive_focus/projectile_hit",
+      "text": "guide.hexautomata.reactive_focus.5.text",
+      "type": "hexcasting:brainsweep"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_6",
+      "recipe": "hexautomata:brainsweep/reactive_focus/melee_hit",
+      "text": "guide.hexautomata.reactive_focus.6.text",
+      "type": "hexcasting:brainsweep"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_7",
+      "recipe": "hexautomata:brainsweep/reactive_focus/kill",
+      "text": "guide.hexautomata.reactive_focus.7.text",
+      "type": "hexcasting:brainsweep"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_8",
+      "recipe": "hexautomata:brainsweep/reactive_focus/teleport",
+      "text": "guide.hexautomata.reactive_focus.8.text",
+      "type": "hexcasting:brainsweep"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_9",
+      "text": "guide.hexautomata.reactive_focus.9.text",
+      "title": "",
+      "type": "modonomicon:text"
+    }
+  ],
+  "sort_number": 0,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

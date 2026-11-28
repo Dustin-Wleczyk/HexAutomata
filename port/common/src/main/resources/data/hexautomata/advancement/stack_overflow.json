@@ -1,0 +1,28 @@
+{
+  "parent": "hexautomata:root",
+  "criteria": {
+    "root": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.hexautomata:stack_overflow.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "id": "hexautomata:logo"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.hexautomata:stack_overflow"
+    }
+  },
+  "requirements": [
+    [
+      "root"
+    ]
+  ]
+}

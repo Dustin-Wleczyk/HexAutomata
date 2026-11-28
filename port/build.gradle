@@ -1,0 +1,38 @@
+plugins { id 'hex.acceptance' }
+version = '0.3.5.1+26.3.1'
+
+evaluationDependsOn('common')
+def commonSources = project('common').sourceSets.main
+sourceSets.main {
+    java.setSrcDirs(['neoforge/src/main/java'])
+    kotlin.setSrcDirs(['neoforge/src/main/kotlin'])
+    resources.setSrcDirs(['common/src/main/resources', 'neoforge/src/main/resources'])
+}
+tasks.named('compileKotlin') {
+    compilerOptions.moduleName = 'hexautomata'
+    source(sourceSets.main.java)
+    def commonKotlin = project('common').tasks.named('compileKotlin')
+    compilerOptions.freeCompilerArgs.add(commonKotlin.flatMap { it.destinationDirectory }.map {
+        "-Xfriend-paths=${it.asFile.absolutePath}"
+    })
+}
+dependencies {
+    compileOnly project('common')
+}
+neoForge.mods.named('hexautomata') { sourceSet commonSources }
+tasks.named('jar', Jar) {
+    from(commonSources.output.classesDirs) {
+        // Common declares only classes. Keep the existing platform package map.
+        exclude 'META-INF/hexautomata.kotlin_module'
+    }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+tasks.named('runAcceptanceServer') {
+    classpathProvider.setFrom(configurations.runtimeClasspath)
+}
+
+dependencies {
+    compileOnly('com.klikli_dev:modonomicon-26.3-neoforge:2.23.1') { transitive = false }
+}
+
+apply from: rootProject.file('gradle/guide-overlay.gradle')

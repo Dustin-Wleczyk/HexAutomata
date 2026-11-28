@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/YukkuriC/HexAutomata.git",
+  "pinned_revision": "09de7b3ded6510efb25b0c9e0f8d876869780114",
+  "original_notice_files": {
+    "LICENSE.txt": "ab0242aaae514baf0fa8a4668657cae4731447edb8016eb5e4c077afe7013c68"
+  },
+  "target": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.98",
+    "java": 25
+  },
+  "reference_rc3_jar": "hexautomata-0.3.5.1+26.3.1.dev.sha256-625d759ff734.jar",
+  "reference_rc3_sha256": "625d759ff7342fc6c1eabbeeb6f0c22e0306a58dc2fbd1471ff9c2262dac90cf",
+  "upstream_author_attribution": "YukkuriC (2024)",
+  "locked_input_manifest": "dependency-lock.json",
+  "additional_packaged_notices": []
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "hexautomata:root",
+  "criteria": {
+    "root": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hexautomata:focus_bundle"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.hexautomata:item/bundle.desc"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "icon": {
+      "id": "hexautomata:focus_bundle",
+      "components": {
+        "minecraft:bundle_contents": [
+          {
+            "id": "hexautomata:reactive_focus/hurt"
+          }
+        ]
+      }
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.hexautomata:item/bundle"
+    }
+  },
+  "requirements": [
+    [
+      "root"
+    ]
+  ]
+}

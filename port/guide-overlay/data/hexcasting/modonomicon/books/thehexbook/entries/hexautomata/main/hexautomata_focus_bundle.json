@@ -1,0 +1,54 @@
+{
+  "category": "hexcasting:hexautomata/main",
+  "condition": {
+    "advancement": "hexautomata:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "hexautomata:focus_bundle"
+  },
+  "id": "hexcasting:hexautomata/main/hexautomata_focus_bundle",
+  "name": "item.hexautomata.focus_bundle",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexautomata:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.hexautomata.focus_bundle.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexautomata:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "multiblock_id": "hexautomata:focus_bundle",
+      "multiblock_name": "item.hexautomata.focus_bundle",
+      "text": "guide.hexautomata.focus_bundle.1.text",
+      "type": "modonomicon:multiblock"
+    },
+    {
+      "condition": {
+        "advancement": "hexautomata:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_2",
+      "recipe": "hexautomata:brainsweep/focus_bundle",
+      "text": "guide.hexautomata.focus_bundle.2.text",
+      "type": "hexcasting:brainsweep"
+    }
+  ],
+  "sort_number": 0,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}
