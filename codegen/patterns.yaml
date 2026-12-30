@@ -1,5 +1,0 @@
-- id: quantum_swap
-- id: event/read
-  output: any
-- id: event/write
-  input: any

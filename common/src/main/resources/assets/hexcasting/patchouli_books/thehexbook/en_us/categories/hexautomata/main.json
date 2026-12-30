@@ -1,7 +1,0 @@
-{
-  "name": "itemGroup.hexautomata.main",
-  "icon": "hexautomata:logo",
-  "description": "hexautomata.category.main.desc",
-  "parent": "hexcasting:greatwork",
-  "sortnum": 0
-}

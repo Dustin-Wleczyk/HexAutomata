@@ -1,122 +1,38 @@
-plugins {
-    id 'dev.architectury.loom' version '1.9+' apply false
-    id 'architectury-plugin' version '3.4-SNAPSHOT'
-    id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
-    id "org.jetbrains.kotlin.jvm" version "2.2.21"
+plugins { id 'hex.acceptance' }
+version = '0.3.5.1+26.3.1'
+
+evaluationDependsOn('common')
+def commonSources = project('common').sourceSets.main
+sourceSets.main {
+    java.setSrcDirs(['neoforge/src/main/java'])
+    kotlin.setSrcDirs(['neoforge/src/main/kotlin'])
+    resources.setSrcDirs(['common/src/main/resources', 'neoforge/src/main/resources'])
+}
+tasks.named('compileKotlin') {
+    compilerOptions.moduleName = 'hexautomata'
+    source(sourceSets.main.java)
+    def commonKotlin = project('common').tasks.named('compileKotlin')
+    compilerOptions.freeCompilerArgs.add(commonKotlin.flatMap { it.destinationDirectory }.map {
+        "-Xfriend-paths=${it.asFile.absolutePath}"
+    })
+}
+dependencies {
+    compileOnly project('common')
+}
+neoForge.mods.named('hexautomata') { sourceSet commonSources }
+tasks.named('jar', Jar) {
+    from(commonSources.output.classesDirs) {
+        // Common declares only classes. Keep the existing platform package map.
+        exclude 'META-INF/hexautomata.kotlin_module'
+    }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+tasks.named('runAcceptanceServer') {
+    classpathProvider.setFrom(configurations.runtimeClasspath)
 }
 
-project.mod_version = "${minecraft_version}-${mod_version_base}"
-
-apply from: file('yclib/yclib_boot.groovy').tap { if (!exists()) { parentFile.mkdirs(); bytes = new URL('https://raw.githubusercontent.com/YukkuriC/YCLib-Minecraft/refs/heads/main/download_me.groovy').bytes } }
-
-architectury {
-    minecraft = project.minecraft_version
+dependencies {
+    compileOnly('com.klikli_dev:modonomicon-26.3-neoforge:2.23.1') { transitive = false }
 }
 
-allprojects {
-    group = rootProject.maven_group
-    version = rootProject.mod_version
-}
-
-subprojects {
-    apply plugin: 'dev.architectury.loom'
-    apply plugin: 'architectury-plugin'
-    apply plugin: 'kotlin'
-    apply plugin: 'maven-publish'
-
-    loom {
-        silentMojangMappingsLicense()
-    }
-
-    base {
-        // Set up a suffixed format for the mod jar names, e.g. `example-fabric`.
-        archivesName = "$rootProject.archives_name-$project.name"
-    }
-
-    repositories {
-        // Add repositories to retrieve artifacts from in here.
-        // You should only use this when depending on other mods because
-        // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-        // See https://docs.gradle.org/current/userguide/declaring_repositories.html
-        // for more information about repositories.
-        mavenLocal()
-        maven { url "https://maven.blamejared.com/" }
-        maven {
-            url "https://cursemaven.com"
-            content {
-                includeGroup "curse.maven"
-            }
-        }
-        maven {
-            name = 'Kotlin for Forge'
-            url = 'https://thedarkcolour.github.io/KotlinForForge/'
-        }
-    }
-
-    var nameForRef = project.name.equals("common") ? "fabric" : project.name
-    dependencies {
-        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        mappings loom.officialMojangMappings()
-
-        compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.0"))
-
-        modImplementation("at.petra-k.hexcasting:hexcasting-${nameForRef}-${project.minecraft_version}:${project.hexcastingVersion}") { transitive = false }
-
-        // required dep
-        implementation 'thedarkcolour:kotlinforforge:4.10.0'
-        modImplementation "curse.maven:caelus-308989:5281700"
-        modImplementation "curse.maven:inline-971167:6556850"
-        modImplementation "curse.maven:patchouli-306770:6164575"
-        modImplementation "curse.maven:cloth-config-348521:5729105"
-        // interop dep
-        modImplementation "curse.maven:hexparse-1148731:7676910"
-        modImplementation "curse.maven:hexoverpowered-1173074:7733501"
-        ["kubejs-238086:5853326", "rhino-416294:6186971", "architectury-api-419699:5137938"]
-                .forEach { modImplementation("curse.maven:$it") }
-        // helpers in runClient
-        // modImplementation "curse.maven:jade-324717:6855440"
-        modImplementation "curse.maven:just-enough-characters-250702:7411324"
-        modImplementation "curse.maven:jei-238222:7270446"
-
-        modImplementation fileTree(dir: "libs/$minecraft_version", include: '*.jar')
-        modImplementation fileTree(dir: "../libs/$minecraft_version", include: '*.jar')
-    }
-
-    java {
-        // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-        // if it is present.
-        // If you remove this line, sources will not be generated.
-        withSourcesJar()
-
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    tasks.withType(JavaCompile).configureEach {
-        it.options.release = 17
-    }
-
-    compileKotlin {
-        kotlinOptions {
-            jvmTarget = "17"
-        }
-    }
-
-    // Configure Maven publishing.
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                artifactId = base.archivesName.get()
-                from components.java
-            }
-        }
-
-        // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-        repositories {
-            // Add repositories to publish to here.
-            // Notice: This block does NOT have the same function as the block in the top level.
-            // The repositories here will be used for publishing your artifact, not for
-            // retrieving dependencies.
-        }
-    }
-}
+apply from: rootProject.file('gradle/guide-overlay.gradle')

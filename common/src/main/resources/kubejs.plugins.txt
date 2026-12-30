@@ -1,1 +1,0 @@
-io.yukkuric.hexautomata.interop.KJSPluginHA
