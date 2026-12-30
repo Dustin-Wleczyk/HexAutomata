@@ -28,7 +28,7 @@ Modonomicon `[2.23.1,)`. The original documentation below describes upstream Cur
 ### Pinned local build and verification inputs
 
 - `com.klikli_dev:modonomicon-26.3-neoforge:2.23.1` (JAR and POM). [Publisher Maven instructions](https://klikli-dev.github.io/modonomicon/docs/getting-started/maven-dependencies/)
-- `at.petrak.hexcasting:hexcasting:1.0.0+26.3.r35.2c710261421d` (pinned-base)
+- `at.petrak.hexcasting:hexcasting:1.0.0+26.3.r35.8c7ca0dc8cf1` (pinned-base)
 
 ## Notices
 
